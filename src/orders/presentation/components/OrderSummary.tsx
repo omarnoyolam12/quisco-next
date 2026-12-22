@@ -1,4 +1,16 @@
+"use client";
+import { EmptyState } from "./EmptyState";
+import { ProductDetails } from "./ProductDetails";
+import { useOrderStore } from "../store/store";
+import { currencyFormatter } from "@/src/utils";
+
 export const OrderSummary = () => {
+  const order = useOrderStore((state) => state.order);
+  const total = order.reduce(
+    (total, item) => total + item.quantity * item.product.price,
+    0,
+  );
+
   return (
     <aside
       id="detalles-pedido"
@@ -55,54 +67,19 @@ export const OrderSummary = () => {
           />
         </div>
 
-        {/* Sidebar Empty State */}
-        <div className="flex flex-col gap-3 divide-y divide-light-outline-variant lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
-          <div className="flex flex-col items-center text-center gap-3 py-8 px-2">
-            <div className="w-28 h-28 rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
-              <img
-                src="/images/empty_bag.jpg"
-                alt="Pedido vacío"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-title text-title-md text-light-on-surface">
-                Tu pedido está vacío
-              </span>
-              <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                Aún no has elegido nada. Toca + en cualquier producto del menú
-                para comenzar.
-              </p>
-            </div>
-          </div>
-        </div>
+        {/* Sidebar Items / Empty State */}
+        {order.length === 0 ? <EmptyState /> : <ProductDetails />}
       </div>
 
       <div className="flex flex-col gap-4 pt-4">
         {/* Dashed Receipt Divider */}
         <div className="border-t border-dashed border-light-outline-variant pt-4 flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-body text-body-md text-light-on-surface-variant">
-              Subtotal
-            </span>
-            <span className="font-body text-body-md text-light-on-surface tabular-nums">
-              $0.00
-            </span>
-          </div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-body text-body-md text-light-on-surface-variant">
-              Impuestos (IVA 16%)
-            </span>
-            <span className="font-body text-body-md text-light-on-surface tabular-nums">
-              $0.00
-            </span>
-          </div>
           <div className="flex items-center justify-between gap-2 pt-1">
             <span className="font-headline text-title-lg text-light-on-surface">
               Total
             </span>
             <span className="font-headline text-headline-md text-light-on-surface-variant tabular-nums">
-              $0.00
+              {currencyFormatter.format(total)}
             </span>
           </div>
         </div>

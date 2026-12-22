@@ -1,6 +1,6 @@
 import { Header } from "@/src/catalog/presentation/components/Header";
 import { Categories } from "@/src/catalog/presentation/components/Categories";
-import { OrderSummary } from "@/src/catalog/presentation/components/OrderSummary";
+import { OrderSummary } from "@/src/orders/presentation/components/OrderSummary";
 
 export default function OrderLayout({
   children,
