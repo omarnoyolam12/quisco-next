@@ -8,6 +8,7 @@ interface OrderState {
   increaseQuantity: (productId: Product["id"]) => void;
   decreaseQuantity: (productId: Product["id"]) => void;
   removeItem: (productId: Product["id"]) => void;
+  clearOrder: () => void;
 }
 
 export const useOrderStore = create<OrderState>()((set) => ({
@@ -77,5 +78,8 @@ export const useOrderStore = create<OrderState>()((set) => ({
     set((state) => ({
       order: state.order.filter((item) => item.product.id !== productId),
     }));
+  },
+  clearOrder: () => {
+    set({ order: [] });
   },
 }));

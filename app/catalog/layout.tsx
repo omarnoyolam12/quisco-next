@@ -1,6 +1,7 @@
 import { Header } from "@/src/catalog/presentation/components/Header";
 import { Categories } from "@/src/catalog/presentation/components/Categories";
 import { OrderSummary } from "@/src/orders/presentation/components/OrderSummary";
+import { ToastNotification } from "@/src/shared/components/ToastNotification";
 
 export default function OrderLayout({
   children,
@@ -35,6 +36,7 @@ export default function OrderLayout({
         {/* Right: Full-Height Flush-Right Order Details Sidebar */}
         <OrderSummary />
       </div>
+      <ToastNotification />
     </>
   );
 }

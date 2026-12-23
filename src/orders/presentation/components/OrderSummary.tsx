@@ -1,15 +1,12 @@
 "use client";
+
 import { EmptyState } from "./EmptyState";
 import { ProductDetails } from "./ProductDetails";
-import { useOrderStore } from "../store/store";
+import { useOrderSummary } from "../hooks/useOrderSummary";
 import { currencyFormatter } from "@/src/utils";
 
 export const OrderSummary = () => {
-  const order = useOrderStore((state) => state.order);
-  const total = order.reduce(
-    (total, item) => total + item.quantity * item.product.price,
-    0,
-  );
+  const { total, isPending, isEmpty, handleSubmit } = useOrderSummary();
 
   return (
     <aside
@@ -52,7 +49,11 @@ export const OrderSummary = () => {
         </div>
 
         {/* Customer Name Input */}
-        <div className="flex flex-col gap-1.5">
+        <form
+          id="order-form"
+          className="flex flex-col gap-1.5"
+          onSubmit={handleSubmit}
+          noValidate>
           <label
             htmlFor="customer-name-input"
             className="font-label text-label-md text-light-on-surface">
@@ -60,15 +61,16 @@ export const OrderSummary = () => {
           </label>
           <input
             id="customer-name-input"
+            name="customer-name"
             type="text"
             placeholder="Ej. Sofía Ramírez"
             aria-label="Nombre del cliente"
             className="w-full min-h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none"
           />
-        </div>
+        </form>
 
         {/* Sidebar Items / Empty State */}
-        {order.length === 0 ? <EmptyState /> : <ProductDetails />}
+        {isEmpty ? <EmptyState /> : <ProductDetails />}
       </div>
 
       <div className="flex flex-col gap-4 pt-4">
@@ -87,10 +89,13 @@ export const OrderSummary = () => {
         {/* Sidebar Actions */}
         <div className="flex flex-col gap-2.5">
           <button
-            type="button"
-            disabled
-            className="w-full inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 rounded-full bg-light-surface-container-high text-light-on-surface-variant cursor-not-allowed transition-colors duration-state-change">
-            <span className="font-label text-label-lg">Confirmar pedido</span>
+            type="submit"
+            form="order-form"
+            disabled={isEmpty || isPending}
+            className="w-full inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 rounded-full bg-light-primary text-light-on-primary cursor-pointer hover:opacity-90 disabled:bg-light-surface-container-high disabled:text-light-on-surface-variant disabled:cursor-not-allowed disabled:opacity-100 transition-colors duration-state-change">
+            <span className="font-label text-label-lg">
+              {isPending ? "Confirmando pedido..." : "Confirmar pedido"}
+            </span>
           </button>
         </div>
       </div>
